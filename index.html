@@ -1,0 +1,1281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SMBP 1.4 Science 2 (ว21102) — 60-Minute Practice Midterm Examination</title>
+  <style>
+    :root {
+      --emerald-950: #052019;
+      --emerald-900: #0b3b2e;
+      --emerald-800: #0f5242;
+      --teal-700: #0f766e;
+      --teal-600: #0d9488;
+      --mint-100: #d1fae5;
+      --mint-50: #ecfdf5;
+      --amber-600: #b45309;
+      --amber-500: #d97706;
+      --amber-100: #fef3c7;
+      --amber-50: #fffbeb;
+      --blue-700: #1d4ed8;
+      --blue-50: #eff6ff;
+      --rose-700: #be123c;
+      --rose-100: #ffe4e6;
+      --rose-50: #fff1f2;
+      --slate-900: #0f172a;
+      --slate-700: #334155;
+      --slate-600: #475569;
+      --slate-500: #64748b;
+      --slate-300: #cbd5e1;
+      --slate-200: #e2e8f0;
+      --slate-100: #f1f5f9;
+      --bg-page: #f2f7f5;
+      --white: #ffffff;
+      --shadow-sm: 0 2px 6px rgba(11, 59, 46, 0.06);
+      --shadow-md: 0 6px 22px rgba(11, 59, 46, 0.11);
+      --radius: 10px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Times New Roman", Times, Georgia, serif;
+      background-color: var(--bg-page);
+      color: var(--slate-900);
+      font-size: 16px;
+      line-height: 1.55;
+      min-height: 100vh;
+    }
+
+    button, input, select { font-family: "Times New Roman", Times, Georgia, serif; }
+    .view { display: none; }
+    .view.active { display: block; }
+
+    /* COVER SCREEN */
+    .cover-wrap { max-width: 980px; margin: 26px auto 40px; padding: 0 16px; }
+    .cover-paper {
+      background: var(--white);
+      border: 2px solid var(--emerald-900);
+      border-radius: 6px;
+      box-shadow: var(--shadow-md);
+      overflow: hidden;
+    }
+    .cover-banner {
+      background: linear-gradient(135deg, var(--emerald-950) 0%, var(--emerald-900) 58%, var(--teal-700) 100%);
+      color: var(--white);
+      padding: 26px 32px;
+      border-bottom: 4px solid var(--amber-500);
+      text-align: center;
+    }
+    .cover-school {
+      font-size: 1.2rem;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      color: #fde68a;
+    }
+    .cover-title { font-size: 1.85rem; font-weight: 700; margin: 6px 0 4px; }
+    .cover-meta { font-size: 1.02rem; color: #d1fae5; font-style: italic; }
+    .cover-body { padding: 26px 34px 30px; }
+
+    .meta-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      background: var(--mint-50);
+      border: 1px solid #a7f3d0;
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin-bottom: 18px;
+      text-align: center;
+    }
+    .meta-strip .m-lbl { font-size: 0.8rem; text-transform: uppercase; color: var(--slate-600); letter-spacing: 0.4px; }
+    .meta-strip .m-val { font-size: 1.08rem; font-weight: 700; color: var(--emerald-900); }
+
+    .cover-h3 {
+      font-size: 1.06rem;
+      color: var(--emerald-900);
+      border-bottom: 1.5px solid var(--emerald-900);
+      padding-bottom: 4px;
+      margin: 16px 0 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+    .inst-list { padding-left: 22px; font-size: 0.96rem; color: var(--slate-700); }
+    .inst-list li { margin-bottom: 5px; }
+
+    table.acad-table { width: 100%; border-collapse: collapse; margin: 10px 0 14px; font-size: 0.92rem; }
+    table.acad-table th {
+      background: var(--emerald-900);
+      color: var(--white);
+      padding: 8px 9px;
+      text-align: left;
+      border: 1px solid var(--emerald-900);
+    }
+    table.acad-table td { padding: 7px 9px; border: 1px solid var(--slate-300); }
+    table.acad-table tr:nth-child(even) td { background: #f8fbfa; }
+
+    .student-form {
+      background: #f8fbfa;
+      border: 1.5px solid var(--slate-300);
+      border-radius: 8px;
+      padding: 16px 18px;
+      margin-top: 16px;
+      display: grid;
+      grid-template-columns: 1.6fr 1fr 0.85fr;
+      gap: 12px;
+      align-items: end;
+    }
+    .field label { display: block; font-size: 0.88rem; font-weight: 700; color: var(--emerald-900); margin-bottom: 4px; }
+    .field input {
+      width: 100%;
+      padding: 9px 11px;
+      font-size: 0.98rem;
+      border: 1px solid var(--slate-300);
+      border-radius: 6px;
+      background: var(--white);
+    }
+    .field input:focus { outline: none; border-color: var(--teal-700); box-shadow: 0 0 0 2px rgba(15, 118, 110, 0.16); }
+
+    .cover-actions { display: flex; justify-content: space-between; align-items: center; margin-top: 20px; flex-wrap: wrap; gap: 12px; }
+
+    /* BUTTONS */
+    .btn {
+      font-size: 0.95rem;
+      font-weight: 700;
+      padding: 9px 16px;
+      border-radius: 7px;
+      border: 1px solid var(--slate-300);
+      background: var(--white);
+      color: var(--emerald-900);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .btn:hover { background: var(--slate-100); border-color: var(--emerald-800); }
+    .btn-primary { background: var(--emerald-900); color: var(--white); border-color: var(--emerald-950); }
+    .btn-primary:hover { background: var(--emerald-800); }
+    .btn-gold { background: var(--amber-500); color: var(--white); border-color: var(--amber-600); }
+    .btn-gold:hover { background: var(--amber-600); }
+    .btn-teal { background: var(--teal-700); color: var(--white); border-color: var(--emerald-900); }
+    .btn-teal:hover { background: var(--emerald-800); }
+    .btn-sm { padding: 5px 11px; font-size: 0.86rem; }
+
+    /* EXAM TOP BAR */
+    .exam-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: linear-gradient(90deg, var(--emerald-950), var(--emerald-900));
+      color: var(--white);
+      padding: 10px 18px;
+      border-bottom: 3px solid var(--amber-500);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .ex-title-block h2 { font-size: 1.08rem; font-weight: 700; line-height: 1.2; }
+    .ex-title-block span { font-size: 0.84rem; color: #d1fae5; font-style: italic; }
+    .ex-controls { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .timer-pill {
+      background: #041611;
+      border: 1.5px solid var(--amber-500);
+      color: #fde68a;
+      font-size: 1.12rem;
+      font-weight: 700;
+      padding: 4px 13px;
+      border-radius: 6px;
+      letter-spacing: 0.8px;
+      min-width: 96px;
+      text-align: center;
+    }
+    .timer-pill.warn { border-color: #f59e0b; color: #fbbf24; background: #451a03; }
+    .timer-pill.danger { border-color: #ef4444; color: #fecaca; background: #7f1d1d; animation: pulse 1s infinite alternate; }
+    @keyframes pulse { from { opacity: 1; } to { opacity: 0.65; } }
+    .prog-pill {
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.25);
+      padding: 4px 11px;
+      border-radius: 6px;
+      font-size: 0.88rem;
+      color: #ecfdf5;
+    }
+
+    /* PART TABS & UNIT JUMP */
+    .sub-nav {
+      background: var(--white);
+      border-bottom: 1px solid var(--slate-300);
+      padding: 8px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .part-tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+    .part-tab {
+      font-size: 0.9rem;
+      font-weight: 700;
+      padding: 6px 13px;
+      border-radius: 6px;
+      border: 1px solid var(--slate-300);
+      background: #f8fbfa;
+      color: var(--slate-700);
+      cursor: pointer;
+    }
+    .part-tab.active { background: var(--emerald-900); color: var(--white); border-color: var(--emerald-900); }
+
+    /* SPLIT EXAM WORKSPACE */
+    .exam-shell {
+      max-width: 1340px;
+      margin: 16px auto 40px;
+      padding: 0 16px;
+      display: grid;
+      grid-template-columns: 1.02fr 1.18fr 228px;
+      gap: 16px;
+      align-items: start;
+    }
+
+    .stim-pane {
+      position: sticky;
+      top: 72px;
+      background: var(--white);
+      border: 1px solid var(--slate-300);
+      border-top: 4px solid var(--teal-700);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-sm);
+      padding: 16px 18px;
+      max-height: calc(100vh - 96px);
+      overflow-y: auto;
+    }
+    .stim-kicker { font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; color: var(--amber-600); margin-bottom: 4px; }
+    .stim-title { font-size: 1.14rem; font-weight: 700; color: var(--emerald-900); margin-bottom: 8px; line-height: 1.28; }
+    .stim-text { font-size: 0.94rem; color: var(--slate-700); margin-bottom: 12px; }
+    .svg-box { background: #f8fbfa; border: 1px solid var(--slate-200); border-radius: 8px; padding: 8px; margin: 8px 0 6px; }
+    .svg-box svg { width: 100%; height: auto; display: block; }
+    .fig-cap { font-size: 0.83rem; font-style: italic; color: var(--slate-600); text-align: center; margin-top: 4px; }
+
+    /* QUESTION PANE */
+    .q-pane { display: flex; flex-direction: column; gap: 14px; }
+    .q-card {
+      background: var(--white);
+      border: 1.5px solid var(--slate-200);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-sm);
+      padding: 16px 18px;
+    }
+    .q-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; }
+    .q-tags { display: flex; gap: 5px; flex-wrap: wrap; align-items: center; }
+    .q-num { background: var(--emerald-900); color: var(--white); font-weight: 700; font-size: 0.85rem; padding: 2px 9px; border-radius: 999px; }
+    .tag { font-size: 0.74rem; font-weight: 700; padding: 2px 7px; border-radius: 5px; border: 1px solid transparent; }
+    .tag-k { background: var(--blue-50); color: var(--blue-700); border-color: #bfdbfe; }
+    .tag-s { background: var(--amber-50); color: var(--amber-600); border-color: #fde68a; }
+    .tag-a { background: var(--mint-50); color: var(--emerald-800); border-color: #a7f3d0; }
+    .tag-std { background: var(--slate-100); color: var(--slate-700); border-color: var(--slate-300); }
+
+    .flag-btn {
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+      border: 1px solid var(--slate-300);
+      background: var(--white);
+      color: var(--slate-600);
+      cursor: pointer;
+    }
+    .flag-btn.flagged { background: var(--amber-100); border-color: var(--amber-500); color: var(--amber-600); }
+
+    .q-stem { font-size: 1rem; font-weight: 700; color: var(--slate-900); margin-bottom: 10px; }
+    .opt-list { display: flex; flex-direction: column; gap: 7px; }
+    .opt-btn {
+      text-align: left;
+      padding: 9px 12px;
+      border-radius: 7px;
+      border: 1px solid var(--slate-300);
+      background: var(--white);
+      color: var(--slate-900);
+      font-size: 0.96rem;
+      cursor: pointer;
+      display: flex;
+      gap: 8px;
+      align-items: flex-start;
+      transition: all 0.14s ease;
+    }
+    .opt-btn:hover { background: var(--mint-50); border-color: var(--teal-700); }
+    .opt-btn.selected { background: var(--mint-100); border-color: var(--emerald-900); color: var(--emerald-950); font-weight: 700; }
+    .opt-letter {
+      flex-shrink: 0;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--slate-100);
+      border: 1px solid var(--slate-300);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.84rem;
+      font-weight: 700;
+      margin-top: 1px;
+    }
+    .opt-btn.selected .opt-letter { background: var(--emerald-900); color: var(--white); border-color: var(--emerald-900); }
+
+    /* RIGHT PALETTE */
+    .palette-pane {
+      position: sticky;
+      top: 72px;
+      background: var(--white);
+      border: 1px solid var(--slate-300);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-sm);
+      padding: 12px;
+    }
+    .pal-title { font-size: 0.84rem; font-weight: 700; text-transform: uppercase; color: var(--emerald-900); margin-bottom: 8px; border-bottom: 1px solid var(--slate-200); padding-bottom: 4px; }
+    .pal-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; margin-bottom: 10px; }
+    .pal-dot {
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 5px 0;
+      border-radius: 5px;
+      border: 1px solid var(--slate-300);
+      background: var(--white);
+      color: var(--slate-700);
+      cursor: pointer;
+    }
+    .pal-dot.answered { background: var(--emerald-900); color: var(--white); border-color: var(--emerald-900); }
+    .pal-dot.flagged { background: var(--amber-100); border-color: var(--amber-500); color: var(--amber-600); }
+    .pal-dot.active-unit { box-shadow: 0 0 0 2px #0d9488; }
+    .pal-legend { font-size: 0.78rem; color: var(--slate-600); display: flex; flex-direction: column; gap: 3px; margin-bottom: 10px; }
+    .unit-footer { display: flex; justify-content: space-between; align-items: center; margin-top: 4px; padding-top: 10px; gap: 8px; }
+
+    /* RESULTS VIEW */
+    .results-wrap { max-width: 1120px; margin: 22px auto 44px; padding: 0 16px; }
+    .res-hero {
+      background: linear-gradient(135deg, var(--emerald-950), var(--teal-700));
+      color: var(--white);
+      padding: 24px 28px;
+      border-radius: 12px;
+      border-bottom: 4px solid var(--amber-500);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+    .score-circle { background: rgba(255,255,255,0.1); border: 3px solid #fde68a; border-radius: 12px; padding: 12px 22px; text-align: center; }
+    .score-circle .big { font-size: 2.2rem; font-weight: 700; color: #fde68a; line-height: 1.1; }
+    .score-circle .sub { font-size: 0.9rem; color: #ecfdf5; }
+
+    .diag-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 18px; }
+    .diag-card { background: var(--white); border: 1px solid var(--slate-300); border-radius: var(--radius); padding: 14px 15px; box-shadow: var(--shadow-sm); }
+    .diag-card h4 { font-size: 0.96rem; color: var(--emerald-900); border-bottom: 1.5px solid var(--slate-200); padding-bottom: 5px; margin-bottom: 9px; }
+    .bar-row { margin-bottom: 8px; font-size: 0.85rem; }
+    .bar-lbl { display: flex; justify-content: space-between; margin-bottom: 2px; font-weight: 700; }
+    .bar-track { height: 8px; background: var(--slate-200); border-radius: 999px; overflow: hidden; }
+    .bar-fill { height: 100%; border-radius: 999px; }
+
+    .rev-item {
+      background: var(--white);
+      border: 1px solid var(--slate-300);
+      border-left: 5px solid var(--slate-300);
+      border-radius: 8px;
+      padding: 14px 16px;
+      margin-bottom: 10px;
+    }
+    .rev-item.ok { border-left-color: var(--teal-700); }
+    .rev-item.bad { border-left-color: var(--rose-700); }
+    .rev-exp { margin-top: 8px; padding: 9px 12px; background: #f8fbfa; border-radius: 6px; font-size: 0.92rem; color: var(--slate-700); }
+
+    /* MODAL */
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(5, 32, 25, 0.55); display: none; align-items: center; justify-content: center; z-index: 200; padding: 16px; }
+    .modal-backdrop.show { display: flex; }
+    .modal-card { background: var(--white); border-radius: 10px; border-top: 4px solid var(--amber-500); max-width: 460px; width: 100%; padding: 20px 22px; box-shadow: var(--shadow-md); }
+    .modal-card h3 { color: var(--emerald-900); margin-bottom: 8px; }
+    .modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px; }
+
+    @media (max-width: 1080px) {
+      .exam-shell { grid-template-columns: 1fr; }
+      .stim-pane, .palette-pane { position: static; max-height: none; }
+      .pal-grid { grid-template-columns: repeat(10, 1fr); }
+      .diag-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 720px) {
+      .meta-strip { grid-template-columns: repeat(2, 1fr); }
+      .student-form { grid-template-columns: 1fr; }
+      .cover-body { padding: 18px 18px 22px; }
+      .pal-grid { grid-template-columns: repeat(8, 1fr); }
+      .diag-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== 1. COVER SCREEN ==================== -->
+  <section id="viewCover" class="view active">
+    <div class="cover-wrap">
+      <div class="cover-paper">
+        <div class="cover-banner">
+          <div class="cover-school">Chalermkwan Satri School, Phitsanulok · SMBP Grade 7 (1.4)</div>
+          <h1 class="cover-title">Practice Midterm Examination — Semester 2, Academic Year 2026</h1>
+          <div class="cover-meta">Science 2 (ว21102) · Modules 3 &amp; 4 (Lessons 1–7) · PISA-Inspired K-S-A Assessment</div>
+        </div>
+        <div class="cover-body">
+          <div class="meta-strip">
+            <div><div class="m-lbl">Total Items</div><div class="m-val">40 MCQs</div></div>
+            <div><div class="m-lbl">Total Score</div><div class="m-val">40 Marks</div></div>
+            <div><div class="m-lbl">Duration</div><div class="m-val">60 Minutes</div></div>
+            <div><div class="m-lbl">Framework Match</div><div class="m-val">1:1 Original</div></div>
+          </div>
+
+          <h3 class="cover-h3">Exact 1:1 Table of Specifications (Mirrors Actual Midterm Exam)</h3>
+          <table class="acad-table">
+            <thead>
+              <tr>
+                <th>Exam Section</th>
+                <th>Module &amp; Lesson Scope</th>
+                <th>Items</th>
+                <th>K-S-A</th>
+                <th>Thai Indicators</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Part A</strong></td>
+                <td>Module 3: Microscopes, Cells, Diffusion &amp; Osmosis (U1–U4)</td>
+                <td>20 (Q1–Q20)</td>
+                <td>K: 7 · S: 8 · A: 5</td>
+                <td>Sci 1.1, Sci 1.2</td>
+              </tr>
+              <tr>
+                <td><strong>Part B</strong></td>
+                <td>Module 4 (L1–L7): Plant Reproduction, Propagation, Energetics &amp; Nutrients (U5–U8)</td>
+                <td>20 (Q21–Q40)</td>
+                <td>K: 7 · S: 7 · A: 6</td>
+                <td>Sci 1.1, Sci 1.2, Sci 1.3</td>
+              </tr>
+              <tr>
+                <td colspan="2"><strong>Exact Blueprint Totals:</strong> PISA-1 (Explain) = 18 · PISA-2 (Inquiry) = 10 · PISA-3 (Data) = 12</td>
+                <td><strong>40 (100%)</strong></td>
+                <td><strong>K:14 · S:15 · A:11</strong></td>
+                <td><strong>Sci 1.1 (10), 1.2 (27), 1.3 (3)</strong></td>
+              </tr>
+            </tbody>
+          </table>
+
+          <h3 class="cover-h3">Candidate Instructions</h3>
+          <ol class="inst-list">
+            <li>This practice examination reproduces the exact timing (<strong>60 minutes</strong>), format (<strong>8 PISA-inspired units × 5 MCQs</strong>), cognitive balance, and Thai Core Curriculum standards of the Semester 2/2026 Midterm Exam using <strong>100% original scenarios, organisms, and datasets</strong>.</li>
+            <li>Select the single best answer (<strong>A, B, C, or D</strong>) for each question. Use the <strong>Flag</strong> toggle to mark items for review before submitting.</li>
+            <li>The countdown timer turns amber at <strong>10:00</strong>, pulses red at <strong>05:00</strong>, and automatically submits at <strong>00:00</strong>.</li>
+            <li>Upon submission, view instant diagnostic breakdowns by <strong>Part</strong>, <strong>K-S-A</strong>, <strong>PISA Competency</strong>, and <strong>Thai Indicator</strong>, and download a <strong>Times New Roman Word (.doc) Grading Report</strong>.</li>
+          </ol>
+
+          <div class="student-form">
+            <div class="field">
+              <label for="stuName">Student Full Name</label>
+              <input type="text" id="stuName" placeholder="e.g., Nampan Srisawat" />
+            </div>
+            <div class="field">
+              <label for="stuId">Student ID Number</label>
+              <input type="text" id="stuId" placeholder="e.g., 14018" />
+            </div>
+            <div class="field">
+              <label for="stuClass">Class / Room</label>
+              <input type="text" id="stuClass" value="M.1/4 (SMBP)" />
+            </div>
+          </div>
+
+          <div class="cover-actions">
+            <span style="font-size:0.88rem; color:var(--slate-600); font-style:italic;">English-only simulation matching the official SMBP 1.4 exam paper.</span>
+            <button type="button" class="btn btn-primary" id="startExamBtn" style="padding:11px 26px; font-size:1.02rem;">Begin 60-Minute Practice Exam →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 2. ACTIVE EXAM VIEW ==================== -->
+  <section id="viewExam" class="view">
+    <header class="exam-header">
+      <div class="ex-title-block">
+        <h2>SMBP 1.4 Science 2 (ว21102) — Practice Midterm Exam</h2>
+        <span id="hdrStudentInfo">Candidate: Guest · Class M.1/4 (SMBP)</span>
+      </div>
+      <div class="ex-controls">
+        <div class="prog-pill" id="answeredCount">Answered: 0 / 40</div>
+        <div class="timer-pill" id="timerDisplay">60:00</div>
+        <button type="button" class="btn btn-gold btn-sm" id="openSubmitModalBtn">Submit Exam</button>
+      </div>
+    </header>
+
+    <div class="sub-nav">
+      <div class="part-tabs" id="partTabs">
+        <button type="button" class="part-tab active" data-part="A">Part A: Microscopes, Cells &amp; Transport (Q1–Q20)</button>
+        <button type="button" class="part-tab" data-part="B">Part B: Plant Biology, Energetics &amp; Nutrients (Q21–Q40)</button>
+      </div>
+      <div id="unitJumpRow" style="display:flex; gap:5px; flex-wrap:wrap;"></div>
+    </div>
+
+    <div class="exam-shell">
+      <aside class="stim-pane" id="stimPane"></aside>
+      <main class="q-pane" id="qPane"></main>
+      <aside class="palette-pane">
+        <div class="pal-title">Question Palette (40)</div>
+        <div class="pal-grid" id="palGrid"></div>
+        <div class="pal-legend">
+          <span>■ Emerald = Answered</span>
+          <span>■ Amber = Flagged for review</span>
+          <span>□ White = Unanswered</span>
+        </div>
+        <button type="button" class="btn btn-teal" id="sideSubmitBtn" style="width:100%;">Finish &amp; Submit</button>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ==================== 3. RESULTS & REPORT VIEW ==================== -->
+  <section id="viewResults" class="view">
+    <div class="results-wrap">
+      <div class="res-hero">
+        <div>
+          <div style="font-size:0.86rem; color:#fde68a; text-transform:uppercase; letter-spacing:0.6px;">Official Practice Diagnostic Report</div>
+          <h2 style="font-size:1.7rem; margin:4px 0;">SMBP 1.4 Science 2 (ว21102) — Performance Summary</h2>
+          <p id="resStudentMeta" style="color:#d1fae5; font-size:0.98rem;"></p>
+        </div>
+        <div class="score-circle">
+          <div class="big" id="resScoreBig">0 / 40</div>
+          <div class="sub" id="resPctSub">0.0% · Grade: —</div>
+        </div>
+      </div>
+
+      <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:16px;">
+        <button type="button" class="btn btn-primary" id="downloadWordBtn">Download Times New Roman Word (.doc) Report</button>
+        <button type="button" class="btn" id="filterWrongBtn">Show Missed Questions Only</button>
+        <button type="button" class="btn" id="filterAllBtn">Show All 40 Questions</button>
+        <button type="button" class="btn btn-gold" id="retakeBtn">Retake Practice Exam</button>
+      </div>
+
+      <div class="diag-grid">
+        <div class="diag-card"><h4>By Exam Part</h4><div id="diagPart"></div></div>
+        <div class="diag-card"><h4>By K-S-A Domain</h4><div id="diagKsa"></div></div>
+        <div class="diag-card"><h4>By PISA Competency</h4><div id="diagPisa"></div></div>
+        <div class="diag-card"><h4>By Thai Indicator</h4><div id="diagStd"></div></div>
+      </div>
+
+      <h3 class="cover-h3" style="margin-top:20px;">Question-by-Question Review &amp; Verified Explanations</h3>
+      <div id="reviewList"></div>
+    </div>
+  </section>
+
+  <!-- SUBMIT CONFIRMATION MODAL -->
+  <div class="modal-backdrop" id="submitModal">
+    <div class="modal-card">
+      <h3>Submit Practice Examination?</h3>
+      <p id="submitModalMsg" style="font-size:0.96rem; color:var(--slate-700);"></p>
+      <div class="modal-actions">
+        <button type="button" class="btn" id="cancelSubmitBtn">Keep Reviewing</button>
+        <button type="button" class="btn btn-teal" id="confirmSubmitBtn">Submit &amp; View Report</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // ---------- 8 ORIGINAL PISA STIMULUS UNITS (ZERO OVERLAP WITH ACTUAL EXAM) ----------
+      const UNITS = [
+        {
+          id: 'U1', part: 'A', label: 'U1 (Q1–Q5)',
+          kicker: 'Part A · Unit 1 · Module 3, Lesson 1',
+          title: 'Microscopy Lab: Cheek Cells, Butterfly Scales & Viruses',
+          text: 'Grade 7 students prepare fresh wet-mount slides of human cheek epithelial cells and inspect four different biological targets—a whole ant, stained cheek cells, microscopic butterfly-wing scales, and influenza virus capsids—using the microscope specifications in Table 1.',
+          svg: '<table class="acad-table" style="font-size:0.84rem;">' +
+               '<thead><tr><th>Microscope</th><th>Ocular × Objective Options</th><th>Best Target &amp; Mode</th></tr></thead>' +
+               '<tbody>' +
+               '<tr><td><strong>Stereo Dissecting</strong></td><td>10× ocular; 2× or 4× objective</td><td>Whole opaque insects (3D live)</td></tr>' +
+               '<tr><td><strong>Compound Light</strong></td><td>10× ocular; 4×, 10×, 40×, 100× (oil)</td><td>Thin stained/live cells (2D)</td></tr>' +
+               '<tr><td><strong>SEM</strong></td><td>Electron beam (surface scan)</td><td>Dry 3D exterior textures (vacuum)</td></tr>' +
+               '<tr><td><strong>TEM</strong></td><td>Electron beam (transmission)</td><td>Ultra-thin internal slices &amp; viruses</td></tr>' +
+               '</tbody></table><div class="fig-cap">Table 1: Laboratory microscope options for Grade 7 biology investigations.</div>'
+        },
+        {
+          id: 'U2', part: 'A', label: 'U2 (Q6–Q10)',
+          kicker: 'Part A · Unit 2 · Module 3, Lessons 2–4',
+          title: 'Comparing Unknown Samples P, Q, and R & Plant Root Hierarchy',
+          text: 'Biologists inspect three unknown cellular samples (P, Q, and R) and record key features in Table 2. They also dissect a young carrot taproot showing outer epidermis, inner cortex, and central vascular bundles working together to absorb water and minerals.',
+          svg: '<table class="acad-table" style="font-size:0.83rem;">' +
+               '<thead><tr><th>Feature</th><th>Sample P (<em>E. coli</em>)</th><th>Sample Q (Yeast)</th><th>Sample R (Onion)</th></tr></thead>' +
+               '<tbody>' +
+               '<tr><td>Membrane-bound Nucleus</td><td>No</td><td>Yes</td><td>Yes</td></tr>' +
+               '<tr><td>Mitochondria</td><td>No</td><td>Yes</td><td>Yes</td></tr>' +
+               '<tr><td>Cell Wall</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>' +
+               '<tr><td>Central Large Vacuole</td><td>No</td><td>Small</td><td>Very large</td></tr>' +
+               '<tr><td>Chloroplasts</td><td>No</td><td>No</td><td>No (underground)</td></tr>' +
+               '</tbody></table><div class="fig-cap">Table 2: Structural checklist for three unknown biological cell samples.</div>'
+        },
+        {
+          id: 'U3', part: 'A', label: 'U3 (Q11–Q15)',
+          kicker: 'Part A · Unit 3 · Module 3, Lessons 5–7',
+          title: 'Diffusion of Potassium Permanganate & Cell SA:V Ratio',
+          text: 'Students drop identical crystals of purple potassium permanganate (KMnO₄) into unstirred or stirred water beakers at 15 °C and 55 °C, measuring color-spread distance over time (Figure 1). They also compare two agar cubes (1 cm side vs. 3 cm side) during dye soaking.',
+          svg: '<div class="svg-box"><svg viewBox="0 0 380 185" aria-label="KMnO4 Diffusion Rate Graph">' +
+               '<rect x="46" y="16" width="312" height="130" fill="#ffffff" stroke="#94a3b8"/>' +
+               '<g stroke="#e2e8f0" stroke-dasharray="3 3">' +
+               '<line x1="46" y1="48" x2="358" y2="48"/><line x1="46" y1="81" x2="358" y2="81"/><line x1="46" y1="113" x2="358" y2="113"/>' +
+               '</g>' +
+               '<path d="M 54 146 L 150 96 L 246 56 L 348 26" fill="none" stroke="#be123c" stroke-width="3"/>' +
+               '<path d="M 54 146 L 150 116 L 246 88 L 348 64" fill="none" stroke="#0f766e" stroke-width="3"/>' +
+               '<path d="M 54 146 L 150 132 L 246 118 L 348 104" fill="none" stroke="#1d4ed8" stroke-width="2.5" stroke-dasharray="5 3"/>' +
+               '<g font-size="9.2" font-weight="700">' +
+               '<text x="275" y="29" fill="#be123c">55 °C Stirred (9.2 mm)</text>' +
+               '<text x="260" y="61" fill="#0f766e">55 °C Unstirred (6.0 mm)</text>' +
+               '<text x="252" y="100" fill="#1d4ed8">15 °C Unstirred (2.8 mm)</text>' +
+               '</g>' +
+               '<g font-size="9.5" fill="#334155" text-anchor="middle">' +
+               '<text x="54" y="160">0 min</text><text x="150" y="160">4 min</text><text x="246" y="160">8 min</text><text x="348" y="160">12 min</text>' +
+               '<text x="202" y="176" font-weight="700">Elapsed Time (min)</text>' +
+               '</g>' +
+               '<g font-size="9.5" fill="#334155" text-anchor="end">' +
+               '<text x="41" y="22">10</text><text x="41" y="52">7.5</text><text x="41" y="85">5.0</text><text x="41" y="117">2.5</text><text x="41" y="148">0</text>' +
+               '</g>' +
+               '<text x="12" y="82" font-size="9.5" font-weight="700" fill="#0f172a" text-anchor="middle" transform="rotate(-90 12 82)">Spread (mm)</text>' +
+               '</svg><div class="fig-cap">Figure 1: Diffusion distance of purple KMnO₄ in water under three conditions.</div></div>'
+        },
+        {
+          id: 'U4', part: 'A', label: 'U4 (Q16–Q20)',
+          kicker: 'Part A · Unit 4 · Module 3, Lesson 8',
+          title: 'Carrot Sticks in Salt (NaCl) Solutions & Food Preservation',
+          text: 'To model traditional Thai salted-vegetable preservation, students weigh uniform raw carrot sticks before and after soaking them for 60 minutes in NaCl (table salt) solutions from 0% to 10% (Figure 2).',
+          svg: '<div class="svg-box"><svg viewBox="0 0 380 185" aria-label="Carrot Mass Change in NaCl">' +
+               '<rect x="46" y="16" width="312" height="130" fill="#ffffff" stroke="#94a3b8"/>' +
+               '<line x1="46" y1="81" x2="358" y2="81" stroke="#334155" stroke-width="1.5" stroke-dasharray="4 3"/>' +
+               '<path d="M 60 32 L 130 56 L 195 81 L 270 112 L 342 136" fill="none" stroke="#d97706" stroke-width="3"/>' +
+               '<g fill="#0b3b2e" font-size="9.5" font-weight="700" text-anchor="middle">' +
+               '<circle cx="60" cy="32" r="4.5" fill="#0f766e"/><text x="72" y="27">+12%</text>' +
+               '<circle cx="130" cy="56" r="4.5" fill="#0f766e"/><text x="138" y="50">+6%</text>' +
+               '<circle cx="195" cy="81" r="5" fill="#be123c"/><text x="215" y="74">Point Z (0%)</text>' +
+               '<circle cx="270" cy="112" r="4.5" fill="#d97706"/><text x="262" y="126">−8%</text>' +
+               '<circle cx="342" cy="136" r="4.5" fill="#d97706"/><text x="330" y="146">−14%</text>' +
+               '</g>' +
+               '<g font-size="9.5" fill="#334155" text-anchor="middle">' +
+               '<text x="60" y="160">0% NaCl</text><text x="130" y="160">2%</text><text x="195" y="160">4%</text><text x="270" y="160">7%</text><text x="342" y="160">10% NaCl</text>' +
+               '<text x="202" y="176" font-weight="700">Salt (NaCl) Solution Concentration</text>' +
+               '</g>' +
+               '<g font-size="9.2" fill="#334155" text-anchor="end">' +
+               '<text x="41" y="26">+15%</text><text x="41" y="84">0%</text><text x="41" y="142">−15%</text>' +
+               '</g>' +
+               '<text x="12" y="82" font-size="9.5" font-weight="700" fill="#0f172a" text-anchor="middle" transform="rotate(-90 12 82)">Mass Δ (%)</text>' +
+               '</svg><div class="fig-cap">Figure 2: Percent mass change of carrot sticks after 60 minutes in NaCl solutions.</div></div>'
+        },
+        {
+          id: 'U5', part: 'B', label: 'U5 (Q21–Q25)',
+          kicker: 'Part B · Unit 5 · Module 4, Lessons 1–3',
+          title: 'Doi Suthep Botanical Garden: Plant Groups & Pollination',
+          text: 'During a field trip to Chiang Mai\'s Doi Suthep Botanical Garden, Grade 7 students catalog four plants across major plant divisions and compare their reproductive traits and pollination adaptations (Table 3).',
+          svg: '<table class="acad-table" style="font-size:0.83rem;">' +
+               '<thead><tr><th>Species</th><th>Group</th><th>Petal &amp; Scent Traits</th><th>Key Reproduction Feature</th></tr></thead>' +
+               '<tbody>' +
+               '<tr><td><em>Adiantum</em> (Fern)</td><td>Seedless vascular</td><td>No flowers</td><td>Spores under fronds; swimming sperm</td></tr>' +
+               '<tr><td><em>Cycas</em> (Cycad)</td><td>Gymnosperm</td><td>No flowers (cones)</td><td>Exposed seeds on cone scales</td></tr>' +
+               '<tr><td>Sweet Corn</td><td>Angiosperm</td><td>Tiny, dull, feathery stigma</td><td>Millions of light pollen grains</td></tr>' +
+               '<tr><td>Lotus / Durian</td><td>Angiosperm</td><td>Large, colorful, sweet nectar</td><td>Sticky pollen; fleshy seed enclosure</td></tr>' +
+               '</tbody></table><div class="fig-cap">Table 3: Reproductive and pollination comparison of four garden specimens.</div>'
+        },
+        {
+          id: 'U6', part: 'B', label: 'U6 (Q26–Q30)',
+          kicker: 'Part B · Unit 6 · Module 4, Lesson 4',
+          title: 'Northern Thailand Commercial Propagation & Hormone Trial',
+          text: 'Table 4 compares vegetative methods used at a local commercial nursery. Figure 3 summarizes a 30-day controlled experiment measuring average root count on identical rose cuttings treated with 0 ppm (plain water) versus 1,000 ppm rooting hormone.',
+          svg: '<table class="acad-table" style="font-size:0.82rem;">' +
+               '<thead><tr><th>Crop</th><th>Method</th><th>Plant Part Used</th></tr></thead>' +
+               '<tbody>' +
+               '<tr><td>Strawberry</td><td>Runners (stolons)</td><td>Horizontal creeping stem</td></tr>' +
+               '<tr><td>Ginger / Fern</td><td>Division</td><td>Clump separated into rooted parts</td></tr>' +
+               '<tr><td>Banana / Orchid</td><td>Tissue culture</td><td>Meristem in sterile agar medium</td></tr>' +
+               '<tr><td>Rose</td><td>Stem cutting</td><td>Cut stem dipped in rooting gel</td></tr>' +
+               '</tbody></table>' +
+               '<div class="svg-box"><svg viewBox="0 0 380 120" aria-label="Rose Cutting Hormone Trial">' +
+               '<rect x="48" y="14" width="300" height="76" fill="#fff" stroke="#94a3b8"/>' +
+               '<rect x="92" y="64" width="60" height="26" fill="#64748b"/><text x="122" y="58" font-size="10" font-weight="700" text-anchor="middle" fill="#0f172a">4 roots</text>' +
+               '<rect x="228" y="26" width="60" height="64" fill="#0f766e"/><text x="258" y="22" font-size="10" font-weight="700" text-anchor="middle" fill="#0b3b2e">11 roots</text>' +
+               '<text x="122" y="106" font-size="9.5" text-anchor="middle" fill="#334155">0 ppm (Water Control)</text>' +
+               '<text x="258" y="106" font-size="9.5" text-anchor="middle" fill="#334155">1,000 ppm Hormone</text>' +
+               '<text x="15" y="54" font-size="9.5" font-weight="700" fill="#0f172a" text-anchor="middle" transform="rotate(-90 15 54)">Mean Roots</text>' +
+               '</svg><div class="fig-cap">Figure 3: Mean roots formed per rose cutting after 30 days (n = 20 cuttings/group).</div></div>'
+        },
+        {
+          id: 'U7', part: 'B', label: 'U7 (Q31–Q35)',
+          kicker: 'Part B · Unit 7 · Module 4, Lessons 5–6',
+          title: 'Aquatic Pondweed (Elodea) O₂ Bubble Rate vs. Light Color',
+          text: 'Students place submerged pondweed shoots inside inverted glass funnels under four equal-intensity LED light colors for 5 minutes each and count oxygen (O₂) bubbles released per minute (Figure 4).',
+          svg: '<div class="svg-box"><svg viewBox="0 0 380 180" aria-label="Elodea Oxygen Bubble Rate">' +
+               '<rect x="46" y="16" width="312" height="126" fill="#ffffff" stroke="#94a3b8"/>' +
+               '<g font-size="10" font-weight="700" text-anchor="middle" fill="#0f172a">' +
+               '<rect x="70" y="34" width="44" height="108" fill="#2563eb"/><text x="92" y="29">24/min</text>' +
+               '<rect x="144" y="122" width="44" height="20" fill="#22c55e"/><text x="166" y="116">4/min</text>' +
+               '<rect x="218" y="42" width="44" height="100" fill="#dc2626"/><text x="240" y="36">22/min</text>' +
+               '<rect x="292" y="140" width="44" height="2" fill="#334155"/><text x="314" y="133">0/min</text>' +
+               '</g>' +
+               '<g font-size="9.5" fill="#334155" text-anchor="middle">' +
+               '<text x="92" y="158">Blue LED</text><text x="166" y="158">Green LED</text><text x="240" y="158">Red LED</text><text x="314" y="158">Dark (0 lux)</text>' +
+               '<text x="202" y="173" font-weight="700">Light Color Condition (Same Distance &amp; Temperature)</text>' +
+               '</g>' +
+               '<text x="14" y="80" font-size="9.5" font-weight="700" fill="#0f172a" text-anchor="middle" transform="rotate(-90 14 80)">O₂ Bubbles / min</text>' +
+               '</svg><div class="fig-cap">Figure 4: Mean oxygen bubbles released per minute by aquatic pondweed under four light treatments.</div></div>'
+        },
+        {
+          id: 'U8', part: 'B', label: 'U8 (Q36–Q40)',
+          kicker: 'Part B · Unit 8 · Module 4, Lesson 7',
+          title: 'Hydroponic Morning-Glory (Pak Boong) Nutrient Trial',
+          text: 'An urban rooftop farm in Phitsanulok grows water morning-glory (<em>Pak Boong</em>) hydroponically across five nutrient tanks for 4 weeks, recording shoot biomass and visual leaf symptoms in Table 5.',
+          svg: '<table class="acad-table" style="font-size:0.82rem;">' +
+               '<thead><tr><th>Tank Treatment</th><th>Nutrient Omitted</th><th>Mean Mass (g)</th><th>Observed Leaf Symptom</th></tr></thead>' +
+               '<tbody>' +
+               '<tr><td>Complete (Control)</td><td>None</td><td>96 g</td><td>Lush dark-green leaves; strong stems</td></tr>' +
+               '<tr><td>Tank 1 (−Ca)</td><td>Calcium (Ca)</td><td>61 g</td><td>Curled young leaf tips &amp; tip-burn</td></tr>' +
+               '<tr><td>Tank 2 (−Fe)</td><td>Iron (Fe)</td><td>68 g</td><td>Yellow tissue between green veins (young leaves)</td></tr>' +
+               '<tr><td>Tank 3 (−K)</td><td>Potassium (K)</td><td>52 g</td><td>Brown scorched leaf margins; weak stems</td></tr>' +
+               '<tr><td>Tank 4 (−S)</td><td>Sulphur (S)</td><td>74 g</td><td>Uniformly pale-yellow young leaves</td></tr>' +
+               '</tbody></table><div class="fig-cap">Table 5: Hydroponic morning-glory biomass and deficiency symptoms after 4 weeks.</div>'
+        }
+      ];
+
+      // ---------- 40 ORIGINAL MCQs (EXACT: A=10, B=10, C=10, D=10 | K=14, S=15, A=11 | PISA-1=18, PISA-2=10, PISA-3=12 | Sci1.1=10, 1.2=27, 1.3=3) ----------
+      const QUESTIONS = [
+        // UNIT 1 (M3 L1): K=2, S=2, A=1 | P1=2, P2=2, P3=1 | Sci1.1=2, Sci1.2=3
+        { q: 1, unit: 'U1', part: 'A', ksa: 'K', pisa: 'PISA-1', std: 'Sci 1.2', key: 'A',
+          stem: 'Which scientist used a handcrafted single-lens microscope to discover moving pond organisms he called "animalcules"?',
+          opts: ['Anton van Leeuwenhoek', 'Robert Hooke', 'Rudolf Virchow', 'Louis Pasteur'],
+          exp: 'Anton van Leeuwenhoek first observed living microscopic organisms ("animalcules") in pond water using his single-lens microscope.' },
+        { q: 2, unit: 'U1', part: 'A', ksa: 'S', pisa: 'PISA-3', std: 'Sci 1.2', key: 'C',
+          stem: 'Using the compound light microscope in Table 1, a student selects the 10× ocular lens and the 100× oil-immersion objective lens. What is the total magnification?',
+          opts: ['110×', '500×', '1,000×', '10,000×'],
+          exp: 'Total magnification = ocular lens × objective lens = 10 × 100 = 1,000×.' },
+        { q: 3, unit: 'U1', part: 'A', ksa: 'S', pisa: 'PISA-2', std: 'Sci 1.1', key: 'B',
+          stem: 'Based on Table 1, which microscope should a student use to inspect the live 3D surface of a whole ant walking slowly inside a dish?',
+          opts: ['TEM, because electrons penetrate live thick insects', 'Stereo dissecting microscope, because it gives a 3D view of whole opaque live specimens', 'Compound oil-immersion microscope at 1,000×', 'SEM inside a vacuum chamber'],
+          exp: 'A stereo dissecting microscope is designed for low-power 3D observation of large, thick, opaque living objects like ants.' },
+        { q: 4, unit: 'U1', part: 'A', ksa: 'A', pisa: 'PISA-2', std: 'Sci 1.1', key: 'D',
+          stem: 'A virologist needs to see the tiny internal protein shell of an influenza virus, while an ecologist wants to examine the dry 3D scale pattern on a butterfly wing. Which pair fits best?',
+          opts: ['Stereo for virus; Compound light for butterfly scales', 'SEM for virus interior; TEM for butterfly exterior', 'Simple lens for both specimens', 'TEM for the virus; SEM for the butterfly wing surface'],
+          exp: 'TEM reveals ultra-small internal structures like viruses, whereas SEM scans dry surfaces to produce detailed 3D exterior textures.' },
+        { q: 5, unit: 'U1', part: 'A', ksa: 'K', pisa: 'PISA-1', std: 'Sci 1.2', key: 'B',
+          stem: 'Which principle of the classical Cell Theory explains why a cut finger heals by generating brand-new skin cells?',
+          opts: ['All cells arise spontaneously from water and minerals.', 'All new cells come only from pre-existing living cells.', 'Only plant cells contain genetic DNA.', 'Cells disappear completely when tissues grow.'],
+          exp: 'Virchow\'s postulate of the Cell Theory states that all new cells arise from pre-existing living cells via cell division.' },
+
+        // UNIT 2 (M3 L2–4): K=2, S=2, A=1 | P1=3, P2=0, P3=2 | Sci1.2=5
+        { q: 6, unit: 'U2', part: 'A', ksa: 'S', pisa: 'PISA-3', std: 'Sci 1.2', key: 'D',
+          stem: 'From Table 2, why is Sample P (<em>E. coli</em>) classified as a prokaryotic cell while Samples Q and R are eukaryotic?',
+          opts: ['Sample P lacks a cell wall.', 'Sample P contains large green chloroplasts.', 'Sample P has both mitochondria and a huge vacuole.', 'Sample P lacks a membrane-bound nucleus and mitochondria.'],
+          exp: 'Prokaryotes lack a membrane-bound nucleus and membrane-bound organelles such as mitochondria.' },
+        { q: 7, unit: 'U2', part: 'A', ksa: 'K', pisa: 'PISA-1', std: 'Sci 1.2', key: 'A',
+          stem: 'Why do the onion root-bulb cells in Table 2 (Sample R) contain NO chloroplasts even though onions are plants?',
+          opts: ['Onion bulbs grow underground in darkness where photosynthesis cannot occur.', 'Plant cells never contain chloroplasts at any stage.', 'Only bacterial cells use chloroplasts to digest glucose.', 'Vacuoles replace chloroplasts during respiration in animals.'],
+          exp: 'Underground onion cells receive no sunlight, so they store starch/nutrients rather than producing chlorophyll-rich chloroplasts.' },
+        { q: 8, unit: 'U2', part: 'A', ksa: 'K', pisa: 'PISA-1', std: 'Sci 1.2', key: 'C',
+          stem: 'Which organelle inside eukaryotic cells breaks down glucose to release usable ATP energy for cell activities?',
+          opts: ['Cell wall', 'Ribosome', 'Mitochondrion', 'Large central vacuole'],
+          exp: 'Mitochondria are the site of aerobic cellular respiration, generating usable ATP energy.' },
+        { q: 9, unit: 'U2', part: 'A', ksa: 'S', pisa: 'PISA-3', std: 'Sci 1.2', key: 'A',
+          stem: 'A carrot taproot integrates epidermal tissue, cortex parenchyma, and vascular xylem/phloem tissues to absorb and transport water. Which level of biological organization is the whole carrot root?',
+          opts: ['Organ', 'Single cell', 'Organelle', 'Population'],
+          exp: 'Multiple distinct tissues working together to perform a coordinated function form an organ.' },
+        { q: 10, unit: 'U2', part: 'A', ksa: 'A', pisa: 'PISA-1', std: 'Sci 1.2', key: 'B',
+          stem: 'A student compares Sample Q (yeast) and Sample R (onion) and concludes that fungi belong in the Plant Kingdom solely because both have a cell wall. Which evidence best corrects this?',
+          opts: ['Yeast cells lack DNA and ribosomes.', 'Yeast cells lack chloroplasts and cannot photosynthesize; they must absorb food.', 'Onion cells lack a cell membrane.', 'Yeast cells are strictly prokaryotic bacteria.'],
+          exp: 'Fungi (like yeast) have chitin cell walls and are heterotrophs lacking chloroplasts, separating them from photosynthetic plants.' },
+
+        // UNIT 3 (M3 L5–7): K=2, S=2, A=1 | P1=3, P2=1, P3=1 | Sci1.1=2, Sci1.2=3
+        { q: 11, unit: 'U3', part: 'A', ksa: 'S', pisa: 'PISA-3', std: 'Sci 1.1', key: 'C',
+          stem: 'According to Figure 1, at 12 minutes, how much farther did KMnO₄ spread in 55 °C stirred water compared to 15 °C unstirred water?',
+          opts: ['2.8 mm', '3.2 mm', '6.4 mm', '9.2 mm'],
+          exp: 'At 12 min: 55 °C stirred = 9.2 mm; 15 °C unstirred = 2.8 mm. Difference = 9.2 − 2.8 = 6.4 mm.' },
+        { q: 12, unit: 'U3', part: 'A', ksa: 'S', pisa: 'PISA-2', std: 'Sci 1.1', key: 'D',
+          stem: 'To isolate ONLY the effect of stirring (mechanical mixing) on diffusion rate using Figure 1, which two curves must be compared?',
+          opts: ['15 °C Unstirred vs. 55 °C Stirred', '15 °C Unstirred vs. 55 °C Unstirred', 'Both curves compared against air', '55 °C Stirred vs. 55 °C Unstirred'],
+          exp: 'A fair test holds temperature constant (55 °C) and changes only the independent variable (stirred vs. unstirred).' },
+        { q: 13, unit: 'U3', part: 'A', ksa: 'K', pisa: 'PISA-1', std: 'Sci 1.2', key: 'A',
+          stem: 'Why does heating water from 15 °C to 55 °C speed up the diffusion of purple KMnO₄ particles?',
+          opts: ['Higher temperature gives particles greater kinetic energy, making them move and collide faster.', 'Higher temperature destroys the solute\'s mass.', 'Cold water chemically freezes oxygen gas out of solution.', 'Hot water blocks Brownian motion completely.'],
+          exp: 'Thermal energy increases average molecular kinetic energy, accelerating random spreading down the concentration gradient.' },
+        { q: 14, unit: 'U3', part: 'A', ksa: 'K', pisa: 'PISA-1', std: 'Sci 1.2', key: 'C',
+          stem: 'Which transport pathway allows charged ions such as K⁺ to cross the oily phospholipid bilayer DOWN their concentration gradient with NO ATP expenditure?',
+          opts: ['Primary active transport pump', 'Exocytosis via vesicles', 'Facilitated diffusion through a protein channel', 'Endocytosis engulfment'],
+          exp: 'Facilitated diffusion uses free membrane protein tunnels/channels to let polar or charged particles move passively downhill (no ATP).' },
+        { q: 15, unit: 'U3', part: 'A', ksa: 'A', pisa: 'PISA-1', std: 'Sci 1.2', key: 'D',
+          stem: 'A 1 cm agar cube has a surface-area-to-volume (SA:V) ratio of 6:1, while a 3 cm cube has a ratio of only 2:1. Which cube dyes completely purple first, and what does this imply for living cells?',
+          opts: ['The 3 cm cube dyes first because larger volume holds more dye.', 'Both cubes dye at the exact same speed.', 'The 3 cm cube has zero surface area exposed to dye.', 'The 1 cm cube dyes first; smaller cells exchange nutrients and wastes much more efficiently.'],
+          exp: 'A higher SA:V ratio (6:1 vs. 2:1) shortens diffusion distance per unit volume, explaining why cells remain microscopic.' },
+
+        // UNIT 4 (M3 L8): K=1, S=2, A=2 | P1=2, P2=1, P3=2 | Sci1.1=1, Sci1.2=4
+        { q: 16, unit: 'U4', part: 'A', ksa: 'S', pisa: 'PISA-3', std: 'Sci 1.2', key: 'B',
+          stem: 'In Figure 2, what does Point Z (4% NaCl, 0% mass change) reveal about the carrot cells?',
+          opts: ['The carrot cells dissolved completely in salt.', 'The 4% NaCl solution is isotonic to the carrot cytoplasm (no net water gain or loss).', 'Osmosis stops operating at 4% NaCl.', 'Salt molecules replaced every water molecule in the dish.'],
+          exp: 'Zero net mass change means the external solution matches the cell\'s internal solute concentration (isotonic equilibrium).' },
+        { q: 17, unit: 'U4', part: 'A', ksa: 'S', pisa: 'PISA-3', std: 'Sci 1.2', key: 'A',
+          stem: 'According to Figure 2, why did carrot sticks soaked in 0% NaCl (pure water) gain +12% mass and feel rigid?',
+          opts: ['The solution was hypotonic, so water moved into the carrot cells by osmosis and pressed against the cell walls.', 'Salt rushed into the carrot vacuole and swelled it.', 'The cell membrane actively pumped water outward.', 'Chloroplasts produced sugar inside the dark beaker.'],
+          exp: 'In hypotonic pure water, water flows into the plant cell, raising turgor pressure against the rigid cell wall.' },
+        { q: 18, unit: 'U4', part: 'A', ksa: 'K', pisa: 'PISA-1', std: 'Sci 1.2', key: 'B',
+          stem: 'How is osmosis specifically defined compared to general simple diffusion?',
+          opts: ['Movement of any solid rock through soil', 'Net diffusion of water molecules across a semi-permeable membrane from high water potential to low water potential', 'Diffusion of gases across dry air', 'Active pumping of glucose using ATP'],
+          exp: 'Osmosis refers strictly to the passive movement of water across a selectively permeable membrane.' },
+        { q: 19, unit: 'U4', part: 'A', ksa: 'A', pisa: 'PISA-1', std: 'Sci 1.2', key: 'C',
+          stem: 'In traditional Thai cooking, cooks coat sliced mango or cabbage in thick salt brine to preserve it for months. How does strong salt brine prevent bacterial spoilage?',
+          opts: ['Salt supplies bacteria with extra oxygen for growth.', 'Salt raises water temperature to boiling inside the jar.', 'Hypertonic brine draws water out of bacterial cells by osmosis, dehydrating and halting them.', 'Salt turns bacterial cytoplasm into chloroplasts.'],
+          exp: 'High external salt concentration creates a hypertonic environment that dehydrates microbes via osmosis.' },
+        { q: 20, unit: 'U4', part: 'A', ksa: 'A', pisa: 'PISA-2', std: 'Sci 1.1', key: 'B',
+          stem: 'A student places a fresh seawater fish into a tank of pure tap water (0% NaCl). Based on osmosis, why is this dangerous for the fish\'s gills and red blood cells?',
+          opts: ['Pure water makes the fish\'s cells shrivel rapidly.', 'Water rushes into the animal cells (hypotonic surroundings), causing them to swell and potentially burst without cell walls.', 'Salt leaves the tank and dissolves the fish\'s scales.', 'Tap water prevents diffusion of oxygen into water.'],
+          exp: 'Animal cells lack a rigid cell wall, so extreme hypotonic conditions cause excess water influx and cell lysis.' },
+
+        // UNIT 5 (M4 L1–3): K=2, S=2, A=1 | P1=3, P2=1, P3=1 | Sci1.2=2, Sci1.3=3
+        { q: 21, unit: 'U5', part: 'B', ksa: 'S', pisa: 'PISA-3', std: 'Sci 1.3', key: 'A',
+          stem: 'From Table 3, how do sweet corn flowers differ structurally from lotus/durian flowers to match their pollination agent?',
+          opts: ['Sweet corn is wind-pollinated (tiny dull flowers, light pollen); lotus/durian attract animals (bright petals, nectar, sticky pollen).', 'Sweet corn is animal-pollinated; durian relies exclusively on wind.', 'Both species produce naked seeds on woody cones.', 'Neither species uses pollen for fertilization.'],
+          exp: 'Wind-pollinated plants avoid wasting energy on showy petals or nectar, instead releasing abundant lightweight pollen.' },
+        { q: 22, unit: 'U5', part: 'B', ksa: 'K', pisa: 'PISA-1', std: 'Sci 1.3', key: 'C',
+          stem: 'In Table 3, why are ferns restricted mainly to damp, shady forest floors compared to seed plants?',
+          opts: ['Ferns lack any vascular tissues to lift water.', 'Ferns produce fleshy fruits that rot in sunlight.', 'Fern sperm must swim through a thin film of liquid water to reach the egg during fertilization.', 'Ferns cannot carry out cellular respiration in light.'],
+          exp: 'Even though ferns have vascular tissue, their flagellated sperm require liquid water to achieve fertilization.' },
+        { q: 23, unit: 'U5', part: 'B', ksa: 'K', pisa: 'PISA-1', std: 'Sci 1.3', key: 'D',
+          stem: 'Which reproductive structure specifically distinguishes an angiosperm (like rambutan) from a gymnosperm (like <em>Cycas</em>)?',
+          opts: ['Presence of haploid spores under leaves', 'Presence of roots and chlorophyll', 'Production of swimming sperm cells', 'Production of flowers and seeds enclosed within a protective fruit'],
+          exp: 'Angiosperms are flowering plants whose ovules develop into seeds enclosed inside an ovary-derived fruit.' },
+        { q: 24, unit: 'U5', part: 'B', ksa: 'S', pisa: 'PISA-1', std: 'Sci 1.2', key: 'B',
+          stem: 'Which sequence correctly traces the sexual reproduction cycle inside a flowering plant?',
+          opts: ['Germination → Seed dispersal → Pollination → Fertilization', 'Pollination → Pollen tube growth → Fertilization → Seed &amp; fruit development', 'Fertilization → Budding → Spore release → Division', 'Transpiration → Osmosis → Pollination → Grafting'],
+          exp: 'Pollen must first land on the stigma (pollination), grow a pollen tube to deliver sperm (fertilization), and then trigger seed/fruit formation.' },
+        { q: 25, unit: 'U5', part: 'B', ksa: 'A', pisa: 'PISA-2', std: 'Sci 1.2', key: 'C',
+          stem: 'To test whether honeybees are essential for pollination in a rambutan orchard, which experiment provides the clearest evidence?',
+          opts: ['Paint half the leaves green and measure stem height.', 'Water one row of trees twice as much as another row.', 'Cover selected unopened flowers with fine mesh bags to exclude bees while leaving matched flowers open, then compare fruit set.', 'Compare rambutan fruit size with fern spores.'],
+          exp: 'Excluding bees with mesh bags while holding tree, light, and water constant isolates the effect of insect pollination.' },
+
+        // UNIT 6 (M4 L4): K=2, S=1, A=2 | P1=2, P2=3, P3=0 | Sci1.1=2, Sci1.2=3
+        { q: 26, unit: 'U6', part: 'B', ksa: 'K', pisa: 'PISA-1', std: 'Sci 1.2', key: 'A',
+          stem: 'In Table 4, which natural vegetative propagation method does a strawberry plant use to spread across garden beds?',
+          opts: ['Horizontal creeping stems called runners (stolons)', 'Sterile laboratory nutrient jelly', 'Cross-pollinated woody cones', 'Splitting underground bulbs with a knife'],
+          exp: 'Strawberries send out above-ground horizontal stems (runners/stolons) that take root where nodes touch moist soil.' },
+        { q: 27, unit: 'U6', part: 'B', ksa: 'A', pisa: 'PISA-2', std: 'Sci 1.1', key: 'D',
+          stem: 'In Figure 3 (rose cutting trial), which variable MUST be kept strictly identical across both the 0 ppm control group and the 1,000 ppm hormone group?',
+          opts: ['The concentration of rooting hormone', 'The final number of roots counted after 30 days', 'Whether the cuttings are labeled "A" or "B"', 'Cutting length, soil moisture, light hours, and temperature'],
+          exp: 'To ensure a fair test, every environmental and biological factor except hormone concentration (independent variable) must be controlled.' },
+        { q: 28, unit: 'U6', part: 'B', ksa: 'S', pisa: 'PISA-2', std: 'Sci 1.1', key: 'B',
+          stem: 'Why did the researcher test 20 rose cuttings in EACH group (Figure 3) rather than just 1 cutting per group?',
+          opts: ['To guarantee zero hormone is absorbed by the stems', 'To reduce random variation and produce a more reliable average result', 'To change the independent variable into a dependent variable', 'To convert asexual cuttings into sexual seeds'],
+          exp: 'Larger sample sizes minimize the impact of individual anomalies or failed cuttings, increasing experimental reliability.' },
+        { q: 29, unit: 'U6', part: 'B', ksa: 'K', pisa: 'PISA-1', std: 'Sci 1.2', key: 'D',
+          stem: 'How does division (used for ginger and ferns) differ from plant tissue culture (used for bananas and orchids)?',
+          opts: ['Division creates genetically varied seedlings from seeds.', 'Tissue culture requires two different tree species fused together.', 'Division works only in sterile agar tubes.', 'Division physically splits a mature rooted clump into smaller plants, whereas tissue culture grows tiny cells/tissues in sterile nutrient jelly.'],
+          exp: 'Division separates existing rooted clumps; tissue culture (micropropagation) multiplies tiny sterile explants in nutrient agar.' },
+        { q: 30, unit: 'U6', part: 'B', ksa: 'A', pisa: 'PISA-2', std: 'Sci 1.2', key: 'C',
+          stem: 'A banana plantation loses 100% of its trees to a single fungal wilt outbreak. Which biological principle explains why this spread so rapidly across cloned crops?',
+          opts: ['Cloned plants lack mitochondria for respiration.', 'Asexually propagated plants cannot absorb water through xylem.', 'Every clone shares identical genetics, so no tree carried natural resistance to the new fungus.', 'Tissue culture removes all chloroplasts from leaves.'],
+          exp: 'Uniform genetic clones maximize consistent quality, but lack the genetic variation that helps populations survive emerging diseases.' },
+
+        // UNIT 7 (M4 L5–6): K=2, S=2, A=1 | P1=2, P2=0, P3=3 | Sci1.1=1, Sci1.2=4
+        { q: 31, unit: 'U7', part: 'B', ksa: 'S', pisa: 'PISA-3', std: 'Sci 1.2', key: 'B',
+          stem: 'In Figure 4, why did aquatic pondweed produce far fewer O₂ bubbles under GREEN LED light (4/min) than under BLUE (24/min) or RED (22/min) light?',
+          opts: ['Green light burns chloroplasts immediately.', 'Chlorophyll absorbs blue and red wavelengths strongly but reflects most green light.', 'Pondweed stops cellular respiration under green light.', 'Oxygen cannot dissolve in water under green LEDs.'],
+          exp: 'Leaves appear green because chlorophyll reflects green wavelengths rather than absorbing them to drive photosynthesis.' },
+        { q: 32, unit: 'U7', part: 'B', ksa: 'K', pisa: 'PISA-1', std: 'Sci 1.2', key: 'A',
+          stem: 'Which balanced word equation correctly represents photosynthesis?',
+          opts: ['Carbon dioxide + Water + Light → Glucose + Oxygen', 'Glucose + Oxygen → Carbon dioxide + Water + ATP', 'Oxygen + Water → Carbon dioxide + Starch', 'Glucose + Carbon dioxide → Water + Sunlight'],
+          exp: 'Chloroplasts combine CO₂ and H₂O using light energy to synthesize glucose (food) and release O₂ gas.' },
+        { q: 33, unit: 'U7', part: 'B', ksa: 'S', pisa: 'PISA-3', std: 'Sci 1.2', key: 'D',
+          stem: 'In Figure 4, zero O₂ bubbles escaped during complete darkness (0 lux). Which biological process STILL continued inside the pondweed cells in darkness?',
+          opts: ['Light-dependent glucose production', 'Chlorophyll synthesis from carbon dioxide', 'Release of pure oxygen gas into the funnel', 'Cellular respiration inside mitochondria using glucose and O₂ to release ATP'],
+          exp: 'Plants respire continuously 24/7—even in darkness—to break down stored glucose into usable ATP.' },
+        { q: 34, unit: 'U7', part: 'B', ksa: 'K', pisa: 'PISA-1', std: 'Sci 1.2', key: 'C',
+          stem: 'Through which specialized microscopic pores on the underside of leaves do CO₂ enter and O₂/water vapor exit?',
+          opts: ['Xylem vessels', 'Root hairs', 'Stomata (controlled by guard cells)', 'Phloem sieve tubes'],
+          exp: 'Guard cells regulate the opening and closing of stomata to balance gas exchange and water loss (transpiration).' },
+        { q: 35, unit: 'U7', part: 'B', ksa: 'A', pisa: 'PISA-3', std: 'Sci 1.1', key: 'A',
+          stem: 'An indoor vertical farm wants to grow leafy herbs with minimal electricity cost. Based on Figure 4, which LED lighting choice gives the HIGHEST photosynthesis per watt?',
+          opts: ['Blue and Red LED grow lights (skipping wasted green wavelengths)', 'Pure Green LED grow lights', 'Complete darkness with extra water', 'Ultraviolet heat lamps only'],
+          exp: 'Matching LED spectra to chlorophyll\'s peak absorption (blue + red) maximizes photosynthetic output per unit of energy.' },
+
+        // UNIT 8 (M4 L7): K=1, S=2, A=2 | P1=1, P2=2, P3=2 | Sci1.1=2, Sci1.2=3
+        { q: 36, unit: 'U8', part: 'B', ksa: 'S', pisa: 'PISA-3', std: 'Sci 1.2', key: 'D',
+          stem: 'According to Table 5, omitting which single nutrient caused the LARGEST percentage drop in morning-glory shoot biomass compared to the Complete control (96 g)?',
+          opts: ['Sulphur (S)', 'Iron (Fe)', 'Calcium (Ca)', 'Potassium (K) — dropping to 52 g'],
+          exp: 'Potassium omission dropped biomass from 96 g to 52 g (a 44 g / 45.8% reduction), the steepest decline in the table.' },
+        { q: 37, unit: 'U8', part: 'B', ksa: 'S', pisa: 'PISA-3', std: 'Sci 1.2', key: 'C',
+          stem: 'In Table 5, Tank 2 (−Fe) produced yellow tissue between green veins specifically on YOUNG leaves. Why is Iron (Fe) classified as a micronutrient rather than a macronutrient?',
+          opts: ['Plants can survive completely without iron forever.', 'Iron replaces sunlight inside chloroplasts.', 'Plants require iron in only tiny trace amounts, yet it is still essential for chlorophyll formation.', 'Iron makes up over 50% of a plant\'s dry mass.'],
+          exp: 'Micronutrients (like Fe, Zn, Cu, Mn) are required in minute quantities but remain strictly essential for healthy enzyme and chlorophyll function.' },
+        { q: 38, unit: 'U8', part: 'B', ksa: 'K', pisa: 'PISA-1', std: 'Sci 1.2', key: 'B',
+          stem: 'Which macronutrient in Table 5 is critical for building strong plant cell walls and preventing young leaf tip-burn and curling?',
+          opts: ['Potassium (K)', 'Calcium (Ca)', 'Iron (Fe)', 'Nitrogen (N)'],
+          exp: 'Calcium (Ca) strengthens cell wall pectin; deficiency causes deformed growing tips and tip-burn in leafy greens like lettuce and morning-glory.' },
+        { q: 39, unit: 'U8', part: 'B', ksa: 'A', pisa: 'PISA-2', std: 'Sci 1.1', key: 'A',
+          stem: 'A rooftop grower notices brown scorched leaf edges and weak stems in their crop. Based on Table 5, which adjustment fixes the deficiency most directly?',
+          opts: ['Supplement the hydroponic tank with potassium (K)', 'Turn off all grow lights for 48 hours', 'Remove all calcium from the tank', 'Double the water salinity to 10% NaCl'],
+          exp: 'Brown scorched leaf margins and weak stems match Tank 3 (−K) in Table 5, indicating potassium supplementation is needed.' },
+        { q: 40, unit: 'U8', part: 'B', ksa: 'A', pisa: 'PISA-2', std: 'Sci 1.1', key: 'D',
+          stem: 'Why must all five hydroponic tanks in Table 5 receive the exact same light duration, water pH, aeration, and room temperature?',
+          opts: ['So plants can perform nitrogen fixation without roots', 'To prevent any control group from growing', 'Because water evaporates differently under different labels', 'To guarantee that any difference in biomass or leaf symptom is caused ONLY by the omitted nutrient'],
+          exp: 'Controlling confounding variables ensures internal validity so observed symptom changes link directly to the missing nutrient.' }
+      ];
+
+      // ---------- APP STATE ----------
+      let state = {
+        studentName: '',
+        studentId: '',
+        studentClass: 'M.1/4 (SMBP)',
+        answers: {},
+        flagged: {},
+        activePart: 'A',
+        activeUnit: 'U1',
+        timeLeft: 3600,
+        timerId: null
+      };
+
+      const elCover = document.getElementById('viewCover');
+      const elExam = document.getElementById('viewExam');
+      const elResults = document.getElementById('viewResults');
+
+      function showView(v) {
+        [elCover, elExam, elResults].forEach(el => el.classList.remove('active'));
+        v.classList.add('active');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      function formatTime(sec) {
+        const m = Math.floor(sec / 60);
+        const s = sec % 60;
+        return String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
+      }
+
+      function startTimer() {
+        clearInterval(state.timerId);
+        const disp = document.getElementById('timerDisplay');
+        function tick() {
+          disp.textContent = formatTime(state.timeLeft);
+          disp.classList.remove('warn', 'danger');
+          if (state.timeLeft <= 300) disp.classList.add('danger');
+          else if (state.timeLeft <= 600) disp.classList.add('warn');
+          if (state.timeLeft <= 0) {
+            clearInterval(state.timerId);
+            submitExam();
+            return;
+          }
+          state.timeLeft--;
+        }
+        tick();
+        state.timerId = setInterval(tick, 1000);
+      }
+
+      function renderPalette() {
+        const grid = document.getElementById('palGrid');
+        grid.innerHTML = '';
+        let ansCount = 0;
+        QUESTIONS.forEach(item => {
+          if (state.answers[item.q]) ansCount++;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'pal-dot';
+          if (state.answers[item.q]) btn.classList.add('answered');
+          if (state.flagged[item.q]) btn.classList.add('flagged');
+          if (item.unit === state.activeUnit) btn.classList.add('active-unit');
+          btn.textContent = item.q;
+          btn.addEventListener('click', () => {
+            state.activePart = item.part;
+            state.activeUnit = item.unit;
+            renderWorkspace();
+            const card = document.getElementById('qcard-' + item.q);
+            if (card) card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          });
+          grid.appendChild(btn);
+        });
+        document.getElementById('answeredCount').textContent = 'Answered: ' + ansCount + ' / 40';
+      }
+
+      function renderWorkspace() {
+        document.querySelectorAll('.part-tab').forEach(t => t.classList.toggle('active', t.dataset.part === state.activePart));
+        const partUnits = UNITS.filter(u => u.part === state.activePart);
+        if (!partUnits.some(u => u.id === state.activeUnit)) state.activeUnit = partUnits[0].id;
+
+        const jumpRow = document.getElementById('unitJumpRow');
+        jumpRow.innerHTML = '';
+        partUnits.forEach(u => {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'btn btn-sm' + (u.id === state.activeUnit ? ' btn-primary' : '');
+          b.textContent = u.label;
+          b.addEventListener('click', () => { state.activeUnit = u.id; renderWorkspace(); });
+          jumpRow.appendChild(b);
+        });
+
+        const unitObj = UNITS.find(u => u.id === state.activeUnit);
+        document.getElementById('stimPane').innerHTML =
+          '<div class="stim-kicker">' + unitObj.kicker + '</div>' +
+          '<h3 class="stim-title">' + unitObj.title + '</h3>' +
+          '<p class="stim-text">' + unitObj.text + '</p>' + unitObj.svg;
+
+        const qPane = document.getElementById('qPane');
+        qPane.innerHTML = '';
+        const letters = ['A', 'B', 'C', 'D'];
+        QUESTIONS.filter(q => q.unit === state.activeUnit).forEach(item => {
+          const card = document.createElement('div');
+          card.className = 'q-card';
+          card.id = 'qcard-' + item.q;
+          const ksaClass = item.ksa === 'K' ? 'tag-k' : item.ksa === 'S' ? 'tag-s' : 'tag-a';
+          const isFlagged = !!state.flagged[item.q];
+
+          let optsHtml = '<div class="opt-list">';
+          item.opts.forEach((txt, idx) => {
+            const L = letters[idx];
+            const sel = state.answers[item.q] === L ? ' selected' : '';
+            optsHtml += '<button type="button" class="opt-btn' + sel + '" data-q="' + item.q + '" data-opt="' + L + '">' +
+              '<span class="opt-letter">' + L + '</span><span>' + txt + '</span></button>';
+          });
+          optsHtml += '</div>';
+
+          card.innerHTML =
+            '<div class="q-head">' +
+              '<div class="q-tags">' +
+                '<span class="q-num">Q' + item.q + '</span>' +
+                '<span class="tag ' + ksaClass + '">KSA: ' + item.ksa + '</span>' +
+                '<span class="tag tag-std">' + item.pisa + '</span>' +
+                '<span class="tag tag-std">' + item.std + '</span>' +
+              '</div>' +
+              '<button type="button" class="flag-btn' + (isFlagged ? ' flagged' : '') + '" data-flag="' + item.q + '">' +
+                (isFlagged ? '⚑ Flagged' : '⚐ Flag') +
+              '</button>' +
+            '</div>' +
+            '<div class="q-stem">' + item.stem + '</div>' + optsHtml;
+          qPane.appendChild(card);
+        });
+
+        const uIdx = UNITS.findIndex(u => u.id === state.activeUnit);
+        const navDiv = document.createElement('div');
+        navDiv.className = 'unit-footer';
+        const prevBtn = document.createElement('button');
+        prevBtn.type = 'button';
+        prevBtn.className = 'btn';
+        prevBtn.textContent = uIdx > 0 ? '← Previous Unit' : 'Back to Instructions';
+        prevBtn.addEventListener('click', () => {
+          if (uIdx > 0) { state.activeUnit = UNITS[uIdx - 1].id; state.activePart = UNITS[uIdx - 1].part; renderWorkspace(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+          else showView(elCover);
+        });
+        const nextBtn = document.createElement('button');
+        nextBtn.type = 'button';
+        nextBtn.className = 'btn ' + (uIdx < UNITS.length - 1 ? 'btn-primary' : 'btn-teal');
+        nextBtn.textContent = uIdx < UNITS.length - 1 ? 'Next Unit (' + UNITS[uIdx + 1].label + ') →' : 'Review & Submit Exam ✓';
+        nextBtn.addEventListener('click', () => {
+          if (uIdx < UNITS.length - 1) { state.activeUnit = UNITS[uIdx + 1].id; state.activePart = UNITS[uIdx + 1].part; renderWorkspace(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+          else openSubmitModal();
+        });
+        navDiv.appendChild(prevBtn);
+        navDiv.appendChild(nextBtn);
+        qPane.appendChild(navDiv);
+
+        qPane.querySelectorAll('.opt-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.answers[Number(btn.dataset.q)] = btn.dataset.opt;
+            btn.closest('.opt-list').querySelectorAll('.opt-btn').forEach(b => b.classList.remove('selected'));
+            btn.classList.add('selected');
+            renderPalette();
+          });
+        });
+        qPane.querySelectorAll('.flag-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const qn = Number(btn.dataset.flag);
+            state.flagged[qn] = !state.flagged[qn];
+            btn.classList.toggle('flagged', state.flagged[qn]);
+            btn.textContent = state.flagged[qn] ? '⚑ Flagged' : '⚐ Flag';
+            renderPalette();
+          });
+        });
+        renderPalette();
+      }
+
+      document.querySelectorAll('.part-tab').forEach(tab => {
+        tab.addEventListener('click', () => {
+          state.activePart = tab.dataset.part;
+          state.activeUnit = UNITS.find(u => u.part === state.activePart).id;
+          renderWorkspace();
+        });
+      });
+
+      document.getElementById('startExamBtn').addEventListener('click', () => {
+        state.studentName = (document.getElementById('stuName').value || '').trim() || 'Student Candidate';
+        state.studentId = (document.getElementById('stuId').value || '').trim() || 'N/A';
+        state.studentClass = (document.getElementById('stuClass').value || '').trim() || 'M.1/4 (SMBP)';
+        document.getElementById('hdrStudentInfo').textContent =
+          'Candidate: ' + state.studentName + ' (ID: ' + state.studentId + ') · ' + state.studentClass;
+        showView(elExam);
+        renderWorkspace();
+        startTimer();
+      });
+
+      function openSubmitModal() {
+        const answered = Object.keys(state.answers).length;
+        const left = 40 - answered;
+        document.getElementById('submitModalMsg').textContent =
+          left > 0
+            ? 'You have answered ' + answered + ' of 40 questions (' + left + ' unanswered). Submit now?'
+            : 'All 40 questions are answered! Submit now to view your diagnostic report and download the Word summary.';
+        document.getElementById('submitModal').classList.add('show');
+      }
+      document.getElementById('openSubmitModalBtn').addEventListener('click', openSubmitModal);
+      document.getElementById('sideSubmitBtn').addEventListener('click', openSubmitModal);
+      document.getElementById('cancelSubmitBtn').addEventListener('click', () => document.getElementById('submitModal').classList.remove('show'));
+      document.getElementById('confirmSubmitBtn').addEventListener('click', () => { document.getElementById('submitModal').classList.remove('show'); submitExam(); });
+
+      function calcStats() {
+        let correct = 0;
+        const parts = { A: [0,0], B: [0,0] };
+        const ksa = { K: [0,0], S: [0,0], A: [0,0] };
+        const pisa = { 'PISA-1': [0,0], 'PISA-2': [0,0], 'PISA-3': [0,0] };
+        const std = {};
+        QUESTIONS.forEach(item => {
+          const isOk = state.answers[item.q] === item.key;
+          if (isOk) correct++;
+          parts[item.part][1]++; if (isOk) parts[item.part][0]++;
+          ksa[item.ksa][1]++; if (isOk) ksa[item.ksa][0]++;
+          pisa[item.pisa][1]++; if (isOk) pisa[item.pisa][0]++;
+          if (!std[item.std]) std[item.std] = [0,0];
+          std[item.std][1]++; if (isOk) std[item.std][0]++;
+        });
+        const pct = (correct / 40) * 100;
+        let grade = '0 (Needs Review)';
+        if (pct >= 80) grade = '4 (Excellent)';
+        else if (pct >= 75) grade = '3.5 (Very Good)';
+        else if (pct >= 70) grade = '3 (Good)';
+        else if (pct >= 65) grade = '2.5 (Fairly Good)';
+        else if (pct >= 60) grade = '2 (Fair)';
+        else if (pct >= 55) grade = '1.5 (Pass)';
+        else if (pct >= 50) grade = '1 (Minimum Pass)';
+        return { correct, pct, grade, parts, ksa, pisa, std };
+      }
+
+      function renderBars(id, map, labels) {
+        const el = document.getElementById(id);
+        el.innerHTML = '';
+        Object.keys(map).sort().forEach(k => {
+          const [ok, tot] = map[k];
+          const p = tot ? Math.round((ok / tot) * 100) : 0;
+          const color = p >= 75 ? '#0f766e' : p >= 50 ? '#d97706' : '#be123c';
+          el.innerHTML +=
+            '<div class="bar-row">' +
+              '<div class="bar-lbl"><span>' + (labels[k] || k) + '</span><span>' + ok + '/' + tot + ' (' + p + '%)</span></div>' +
+              '<div class="bar-track"><div class="bar-fill" style="width:' + p + '%; background:' + color + ';"></div></div>' +
+            '</div>';
+        });
+      }
+
+      let reviewFilter = 'all';
+      function renderReviewList() {
+        const list = document.getElementById('reviewList');
+        list.innerHTML = '';
+        const letters = ['A', 'B', 'C', 'D'];
+        QUESTIONS.forEach(item => {
+          const u = state.answers[item.q] || '—';
+          const ok = u === item.key;
+          if (reviewFilter === 'wrong' && ok) return;
+          const div = document.createElement('div');
+          div.className = 'rev-item ' + (ok ? 'ok' : 'bad');
+          div.innerHTML =
+            '<div class="q-head">' +
+              '<div class="q-tags">' +
+                '<span class="q-num">Q' + item.q + '</span>' +
+                '<span class="tag tag-std">Part ' + item.part + '</span>' +
+                '<span class="tag tag-std">' + item.ksa + '</span>' +
+                '<span class="tag tag-std">' + item.pisa + '</span>' +
+                '<span class="tag tag-std">' + item.std + '</span>' +
+              '</div>' +
+              '<strong style="color:' + (ok ? '#0f766e' : '#be123c') + ';">' + (ok ? '✓ Correct' : '✗ Incorrect') + '</strong>' +
+            '</div>' +
+            '<div style="font-weight:700; margin-bottom:4px;">' + item.stem + '</div>' +
+            '<div style="font-size:0.92rem;"><strong>Your Answer:</strong> ' + u +
+              (u !== '—' ? ' (' + item.opts[letters.indexOf(u)] + ')' : '') +
+              ' &nbsp;|&nbsp; <strong>Correct Answer:</strong> ' + item.key + ' (' + item.opts[letters.indexOf(item.key)] + ')</div>' +
+            '<div class="rev-exp"><strong>Scientific Rationale:</strong> ' + item.exp + '</div>';
+          list.appendChild(div);
+        });
+      }
+
+      function submitExam() {
+        clearInterval(state.timerId);
+        const st = calcStats();
+        const usedSec = 3600 - Math.max(0, state.timeLeft);
+        document.getElementById('resStudentMeta').textContent =
+          state.studentName + ' (ID: ' + state.studentId + ') · ' + state.studentClass + ' · Time Used: ' + formatTime(usedSec) + ' / 60:00';
+        document.getElementById('resScoreBig').textContent = st.correct + ' / 40';
+        document.getElementById('resPctSub').textContent = st.pct.toFixed(1) + '% · Thai Grade: ' + st.grade;
+        renderBars('diagPart', st.parts, { A: 'Part A (M3: Cells & Transport)', B: 'Part B (M4 L1–7: Plants)' });
+        renderBars('diagKsa', st.ksa, { K: 'K — Knowledge', S: 'S — Skills', A: 'A — Application' });
+        renderBars('diagPisa', st.pisa, { 'PISA-1': 'Explain Phenomena', 'PISA-2': 'Design Inquiry', 'PISA-3': 'Interpret Data' });
+        renderBars('diagStd', st.std, {});
+        reviewFilter = 'all';
+        renderReviewList();
+        showView(elResults);
+      }
+
+      document.getElementById('filterWrongBtn').addEventListener('click', () => { reviewFilter = 'wrong'; renderReviewList(); });
+      document.getElementById('filterAllBtn').addEventListener('click', () => { reviewFilter = 'all'; renderReviewList(); });
+      document.getElementById('retakeBtn').addEventListener('click', () => {
+        state.answers = {}; state.flagged = {}; state.activePart = 'A'; state.activeUnit = 'U1'; state.timeLeft = 3600;
+        showView(elCover);
+      });
+
+      // ---------- DOWNLOAD WORD (.DOC) GRADING REPORT ----------
+      document.getElementById('downloadWordBtn').addEventListener('click', () => {
+        const st = calcStats();
+        const usedSec = 3600 - Math.max(0, state.timeLeft);
+        let rows = '';
+        QUESTIONS.forEach(item => {
+          const u = state.answers[item.q] || '—';
+          const ok = u === item.key;
+          rows += '<tr>' +
+            '<td style="border:1px solid #444;padding:4px;text-align:center;">' + item.q + '</td>' +
+            '<td style="border:1px solid #444;padding:4px;text-align:center;">' + item.part + ' / ' + item.ksa + ' / ' + item.pisa + ' / ' + item.std + '</td>' +
+            '<td style="border:1px solid #444;padding:4px;text-align:center;">' + u + '</td>' +
+            '<td style="border:1px solid #444;padding:4px;text-align:center;"><b>' + item.key + '</b></td>' +
+            '<td style="border:1px solid #444;padding:4px;text-align:center;color:' + (ok ? '#0f766e' : '#be123c') + ';">' + (ok ? 'Correct' : 'Missed') + '</td>' +
+            '<td style="border:1px solid #444;padding:4px;">' + item.exp + '</td>' +
+          '</tr>';
+        });
+        const docHtml =
+          '<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word">' +
+          '<head><meta charset="utf-8"><title>SMBP 1.4 Practice Midterm Report</title>' +
+          '<style>body{font-family:"Times New Roman",Times,serif;font-size:10pt;color:#111;} h1,h2,h3{color:#0b3b2e;} table{border-collapse:collapse;width:100%;margin:8px 0;}</style></head>' +
+          '<body>' +
+          '<h1 style="text-align:center;margin-bottom:2px;">CHALERMKWAN SATRI SCHOOL, PHITSANULOK</h1>' +
+          '<h2 style="text-align:center;margin-top:2px;">SMBP 1.4 Science 2 (ว21102) — Practice Midterm Grading Report</h2>' +
+          '<p><b>Student Name:</b> ' + state.studentName + ' &nbsp;|&nbsp; <b>ID:</b> ' + state.studentId + ' &nbsp;|&nbsp; <b>Class:</b> ' + state.studentClass + '</p>' +
+          '<p><b>Score:</b> ' + st.correct + ' / 40 (' + st.pct.toFixed(1) + '%) &nbsp;|&nbsp; <b>Thai Grade:</b> ' + st.grade + ' &nbsp;|&nbsp; <b>Time Used:</b> ' + formatTime(usedSec) + ' / 60:00</p>' +
+          '<h3>Diagnostic Summary</h3>' +
+          '<table><tr><th style="border:1px solid #0b3b2e;background:#0b3b2e;color:#fff;padding:4px;">Dimension</th><th style="border:1px solid #0b3b2e;background:#0b3b2e;color:#fff;padding:4px;">Score</th></tr>' +
+          '<tr><td style="border:1px solid #444;padding:4px;">Part A (Module 3) / Part B (Module 4 L1–7)</td><td style="border:1px solid #444;padding:4px;text-align:center;">A: ' + st.parts.A[0] + '/20 · B: ' + st.parts.B[0] + '/20</td></tr>' +
+          '<tr><td style="border:1px solid #444;padding:4px;">K-S-A Domains</td><td style="border:1px solid #444;padding:4px;text-align:center;">K: ' + st.ksa.K[0] + '/14 · S: ' + st.ksa.S[0] + '/15 · A: ' + st.ksa.A[0] + '/11</td></tr>' +
+          '<tr><td style="border:1px solid #444;padding:4px;">PISA Competencies</td><td style="border:1px solid #444;padding:4px;text-align:center;">P1: ' + st.pisa['PISA-1'][0] + '/18 · P2: ' + st.pisa['PISA-2'][0] + '/10 · P3: ' + st.pisa['PISA-3'][0] + '/12</td></tr>' +
+          '</table>' +
+          '<h3>Complete Answer Key &amp; Rationales (40 MCQs)</h3>' +
+          '<table><tr>' +
+          '<th style="border:1px solid #0b3b2e;background:#0b3b2e;color:#fff;padding:4px;">Q#</th>' +
+          '<th style="border:1px solid #0b3b2e;background:#0b3b2e;color:#fff;padding:4px;">Blueprint Spec</th>' +
+          '<th style="border:1px solid #0b3b2e;background:#0b3b2e;color:#fff;padding:4px;">Yours</th>' +
+          '<th style="border:1px solid #0b3b2e;background:#0b3b2e;color:#fff;padding:4px;">Key</th>' +
+          '<th style="border:1px solid #0b3b2e;background:#0b3b2e;color:#fff;padding:4px;">Status</th>' +
+          '<th style="border:1px solid #0b3b2e;background:#0b3b2e;color:#fff;padding:4px;">Scientific Rationale</th>' +
+          '</tr>' + rows + '</table>' +
+          '</body></html>';
+        const blob = new Blob(['\ufeff', docHtml], { type: 'application/msword' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'SMBP1.4_Practice_Midterm_Report_' + state.studentName.replace(/\s+/g, '_') + '.doc';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+      });
+    })();
+  </script>
+</body>
+</html>
